@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "EntregaYa API",
+    "_postman_id": "12345678-abcd-efgh-ijkl-1234567890ab",
+    "description": "Colección de endpoints para probar el backend de EntregaYa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"repartidor@demo.com\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Rutas - Crear Ruta",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario_id\": 1,\n  \"fecha\": \"2025-11-04\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/rutas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["rutas"]
+        }
+      }
+    },
+    {
+      "name": "Rutas - Obtener por Usuario",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/rutas/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["rutas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Puntos - Obtener por Ruta",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/puntos/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["puntos", "1"]
+        }
+      }
+    },
+    {
+      "name": "Puntos - Confirmar Entrega",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"exitosa\",\n  \"observaciones\": \"Entregado sin problemas\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/puntos/1/confirmar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["puntos", "1", "confirmar"]
+        }
+      }
+    },
+    {
+      "name": "Reportes - Generar Reporte",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/reportes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["reportes", "1"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

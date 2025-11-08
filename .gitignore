@@ -1,0 +1,17 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Expo / React Native
+.expo/
+.expo-shared/
+dist/
+build/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de entorno
+.env
